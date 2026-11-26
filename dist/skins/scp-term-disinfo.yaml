@@ -1,0 +1,103 @@
+{
+  "name": "scp-term-disinfo",
+  "description": "SCP Foundation terminal · DISINFORMATION",
+  "colors": {
+    "banner_border": "#c2185b",
+    "banner_title": "#d6d6cf",
+    "banner_accent": "#ce467c",
+    "banner_dim": "#9a9d96",
+    "banner_text": "#d6d6cf",
+    "ui_accent": "#ce467c",
+    "ui_label": "#9a9d96",
+    "ui_ok": "#6f9a52",
+    "ui_error": "#c8102e",
+    "ui_warn": "#d9a21b",
+    "prompt": "#d6d6cf",
+    "input_rule": "#ce467c",
+    "response_border": "#ce467c",
+    "status_bar_bg": "#141616",
+    "status_bar_text": "#d6d6cf",
+    "status_bar_strong": "#ce467c",
+    "status_bar_dim": "#9a9d96",
+    "status_bar_good": "#6f9a52",
+    "status_bar_warn": "#d9a21b",
+    "status_bar_bad": "#d2691e",
+    "status_bar_critical": "#c8102e",
+    "session_label": "#ce467c",
+    "session_border": "#2a2d2d",
+    "completion_menu_bg": "#181a1a",
+    "completion_menu_current_bg": "#300e1c",
+    "selection_bg": "#300e1c",
+    "shell_dollar": "#ce467c",
+    "voice_status_bg": "#141616"
+  },
+  "light_colors": {
+    "banner_border": "#c2185b",
+    "banner_title": "#0c0d0d",
+    "banner_accent": "#c2185b",
+    "banner_dim": "#3a3d3c",
+    "banner_text": "#0c0d0d",
+    "ui_accent": "#c2185b",
+    "ui_label": "#3a3d3c",
+    "ui_ok": "#3f6b27",
+    "ui_error": "#c8102e",
+    "ui_warn": "#8a5d00",
+    "prompt": "#0c0d0d",
+    "input_rule": "#c2185b",
+    "response_border": "#c2185b",
+    "status_bar_bg": "#dcdcd5",
+    "status_bar_text": "#0c0d0d",
+    "status_bar_strong": "#c2185b",
+    "status_bar_dim": "#3a3d3c",
+    "status_bar_good": "#3f6b27",
+    "status_bar_warn": "#8a5d00",
+    "status_bar_bad": "#d2691e",
+    "status_bar_critical": "#c8102e",
+    "session_label": "#c2185b",
+    "session_border": "#9a9d96",
+    "completion_menu_bg": "#e4e4dd",
+    "completion_menu_current_bg": "#c9d2bd",
+    "selection_bg": "#c9d2bd",
+    "shell_dollar": "#c2185b",
+    "voice_status_bg": "#dcdcd5"
+  },
+  "spinner": {
+    "waiting_faces": [
+      "[■]",
+      "[□]",
+      "[▣]"
+    ],
+    "thinking_faces": [
+      "[●]",
+      "[○]",
+      "[◉]"
+    ],
+    "thinking_verbs": [
+      "containing",
+      "redacting",
+      "cross-referencing",
+      "reviewing the file",
+      "consulting O5",
+      "sealing the cell"
+    ],
+    "wings": [
+      [
+        "⟪▲",
+        "▲⟫"
+      ],
+      [
+        "⟪■",
+        "■⟫"
+      ]
+    ]
+  },
+  "branding": {
+    "agent_name": "Hermes Agent",
+    "welcome": "DISINFORMATION DEPT secure terminal. WHAT PEOPLE KNOW IS OUR CHOICE. Type your message or /help.",
+    "goodbye": "Session sealed. Secure. Contain. Protect.",
+    "response_label": " ▣ DISINFORMATION DEPT ",
+    "prompt_symbol": "▶",
+    "help_header": "[ AUTHORIZED COMMANDS ]"
+  },
+  "tool_prefix": "▌"
+}
