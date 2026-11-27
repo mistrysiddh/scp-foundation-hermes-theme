@@ -210,7 +210,9 @@ test('settings page and welcome screen are registered and behave', async () => {
   const el = document.createElement('div'); el.id = 'welcome-box'; document.body.appendChild(el)
   const view = createRoot(el)
   await act(async () => view.render(area('welcome').data.render({ sessionId: 'a' }))); assert.match(el.textContent, /AWAITING YOUR INSTRUCTIONS/)
-  await act(async () => view.render(area('welcome').data.render({ sessionId: 'unknown' }))); assert.equal(el.textContent, '')
+  // a brand-new/untitled tab has no row yet in session.active_list; it should still show
+  // the SCP standby screen instead of falling through to Hermes's default welcome screen
+  await act(async () => view.render(area('welcome').data.render({ sessionId: 'unknown' }))); assert.match(el.textContent, /ON STANDBY/)
   await act(async () => view.render(calls.settings[0].render())); assert.match(el.textContent, /PANEL TEXT SIZE/)
   await act(async () => view.unmount())
 })

@@ -964,14 +964,19 @@ function Wiki() {
 function Welcome({ sessionId }) {
   useAll()
   const r = findRow(sessionId)
-  // bot chats have their own greeting
-  if (!opts().welcome || !r || r.title === 'Bot Chat') return null
-  const u = unitOf(r.id)
+  // bot chats have their own greeting; a brand-new/untitled tab has no row yet, so fall
+  // back to a pending-session id instead of bailing to Hermes's default welcome screen
+  if (!opts().welcome || (r && r.title === 'Bot Chat')) return null
+  const rowId = r ? r.id : (sessionId || 'pending')
+  const u = unitOf(rowId)
+  const fileLine = r
+    ? `FILE S-${two(numberOf(rowId))} OPENED · MTF ${u.code} “${u.nick.toUpperCase()}” ASSIGNED`
+    : `MTF ${u.code} “${u.nick.toUpperCase()}” ON STANDBY`
   return h('div', { 'data-welcome': '', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: 32, textAlign: 'center' } },
     h(Emblem, { size: 96, color: tone('red') }),
     label(dept().org, { fontSize: 22, fontWeight: 800 }),
     label(dept().motto, { color: tone('dim'), fontSize: 11 }),
-    label(`FILE S-${two(numberOf(r.id))} OPENED · MTF ${u.code} “${u.nick.toUpperCase()}” ASSIGNED`, { fontSize: 12 }),
+    label(fileLine, { fontSize: 12 }),
     label(`CLEARANCE LEVEL ${level()} · AWAITING YOUR INSTRUCTIONS`, { fontSize: 11 }))
 }
 
