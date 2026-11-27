@@ -979,6 +979,45 @@ function Wiki() {
     group('SAVED', saved), group('RECENT', recent), group('FILES', nums))
 }
 
+// ---- empty-screen DOM patch (no real plugin area replaces Hermes's own ----
+// composer placeholder, so this rewrites it in place once rendered; scoped to
+// the composer's own subtree to limit blast radius, and marks nodes it has
+// already touched so it doesn't fight re-renders)
+function emptyScreenRoot() {
+  const composer = document.querySelector('textarea, [contenteditable="true"]')
+  if (!composer) return null
+  return composer.closest('main, [role="main"]') || composer.parentElement?.parentElement?.parentElement?.parentElement || null
+}
+function brandEmptyScreen() {
+  if (!opts().welcome) return
+  const root = emptyScreenRoot()
+  if (!root) return
+  for (const el of root.querySelectorAll('div, span, h1, h2')) {
+    if (el.dataset.scpBranded || el.children.length) continue
+    if ((el.textContent || '').trim().toLowerCase() !== 'hermes agent') continue
+    el.dataset.scpBranded = '1'
+    el.textContent = dept().org
+    if (!el.previousElementSibling?.dataset?.scpEmblem) {
+      const wrap = document.createElement('div')
+      wrap.dataset.scpEmblem = '1'
+      wrap.style.cssText = `display:flex;justify-content:center;margin-bottom:12px;color:${tone('red')}`
+      wrap.innerHTML = EMBLEM // trusted: our own build-time SVG asset, not user input
+      const svg = wrap.querySelector('svg')
+      if (svg) { svg.style.width = '72px'; svg.style.height = '72px' }
+      el.parentElement?.insertBefore(wrap, el)
+    }
+  }
+}
+let emptyScreenObserver = null
+function watchEmptyScreen() {
+  if (emptyScreenObserver) return
+  let scheduled = false
+  const run = () => { scheduled = false; try { brandEmptyScreen() } catch {} }
+  emptyScreenObserver = new MutationObserver(() => { if (!scheduled) { scheduled = true; requestAnimationFrame(run) } })
+  emptyScreenObserver.observe(document.body, { childList: true, subtree: true })
+  run()
+}
+
 function Welcome({ sessionId }) {
   useAll()
   const r = findRow(sessionId)
@@ -1046,6 +1085,8 @@ export default {
     ctx.registerSettingsPage?.({ id: 'options', title: 'SCP Foundation', icon: 'shield', render: () => h('div', { style: { padding: 24, maxWidth: 640 } }, h(Options)) })
 
     watchEvents()
+    watchEmptyScreen()
+    ctx.onDispose(() => { emptyScreenObserver?.disconnect(); emptyScreenObserver = null })
     ctx.setInterval(scheduledCheck, 15000)
     ctx.setInterval(() => $now.set(Date.now()), 2000)
     void poll()

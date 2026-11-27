@@ -6,7 +6,7 @@ const agent = process.env.HERMES_AGENT_DIR || `${process.env.LOCALAPPDATA}/herme
 const req = createRequire(`${agent}/apps/desktop/package.json`)
 const { JSDOM } = req('jsdom')
 const dom = new JSDOM('<!doctype html><body></body>', { pretendToBeVisual: true })
-for (const k of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'Event', 'MouseEvent']) globalThis[k] = dom.window[k]
+for (const k of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'Event', 'MouseEvent', 'MutationObserver']) globalThis[k] = dom.window[k]
 const played = []
 globalThis.Audio = class { constructor(src) { this.src = src } play() { played.push(this.src); return Promise.resolve() } }
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -42,7 +42,7 @@ globalThis.__sdk = Object.fromEntries(names.map(n => [n, stub(n)])); globalThis.
 writeFileSync(new URL('dom-mod.mjs', import.meta.url), src
   .replace(/import React.*\n/, 'const React = globalThis.__React; const { useEffect, useRef, useState } = React\n')
   .replace(/import \{[\s\S]*?\} from '@hermes\/plugin-sdk'/, `const { ${names.join(', ')} } = globalThis.__sdk`)
-  .replace('export default {', 'export const T = { $s, $live, $dialog, $asks, poll, setProfiles: n => { profileNames = n } }\nexport default {'))
+  .replace('export default {', 'export const T = { $s, $live, $dialog, $asks, poll, brandEmptyScreen, setProfiles: n => { profileNames = n } }\nexport default {'))
 const mod = await import('./dom-mod.mjs')
 const { T } = mod
 
@@ -215,6 +215,26 @@ test('settings page and welcome screen are registered and behave', async () => {
   await act(async () => view.render(area('welcome').data.render({ sessionId: 'unknown' }))); assert.match(el.textContent, /ON STANDBY/)
   await act(async () => view.render(calls.settings[0].render())); assert.match(el.textContent, /PANEL TEXT SIZE/)
   await act(async () => view.unmount())
+})
+test('empty-screen DOM patch rebrands the stock placeholder in place', async () => {
+  // Hermes's own blank-chat screen is not reachable via any real plugin area,
+  // so this patches it directly: find the stock "Hermes Agent" wordmark inside
+  // the composer's subtree and rewrite it, scoped so it never touches other panes.
+  const main = document.createElement('main')
+  const textarea = document.createElement('textarea')
+  const heading = document.createElement('div'); heading.textContent = 'Hermes Agent'
+  const subtitle = document.createElement('div'); subtitle.textContent = 'Some placeholder copy'
+  main.append(heading, subtitle, textarea)
+  document.body.appendChild(main)
+  T.brandEmptyScreen()
+  assert.equal(heading.textContent, 'SCP FOUNDATION')
+  assert.equal(heading.dataset.scpBranded, '1')
+  assert.ok(heading.previousElementSibling?.dataset.scpEmblem, 'emblem inserted before the rebranded heading')
+  assert.equal(subtitle.textContent, 'Some placeholder copy', 'unrelated text left untouched')
+  // idempotent: re-running does not duplicate the emblem or touch an already-branded node
+  T.brandEmptyScreen()
+  assert.equal(main.querySelectorAll('[data-scp-emblem]').length, 1)
+  main.remove()
 })
 test('a failed status check is explained and keeps the files', async () => {
   const real = host.request, before = files().length
