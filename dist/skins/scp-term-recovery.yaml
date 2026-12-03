@@ -1,0 +1,103 @@
+{
+  "name": "scp-term-recovery",
+  "description": "SCP Foundation terminal · RECOVERY",
+  "colors": {
+    "banner_border": "#17847f",
+    "banner_title": "#d6d6cf",
+    "banner_accent": "#459d99",
+    "banner_dim": "#9a9d96",
+    "banner_text": "#d6d6cf",
+    "ui_accent": "#459d99",
+    "ui_label": "#9a9d96",
+    "ui_ok": "#6f9a52",
+    "ui_error": "#c8102e",
+    "ui_warn": "#d9a21b",
+    "prompt": "#d6d6cf",
+    "input_rule": "#459d99",
+    "response_border": "#459d99",
+    "status_bar_bg": "#141616",
+    "status_bar_text": "#d6d6cf",
+    "status_bar_strong": "#459d99",
+    "status_bar_dim": "#9a9d96",
+    "status_bar_good": "#6f9a52",
+    "status_bar_warn": "#d9a21b",
+    "status_bar_bad": "#d2691e",
+    "status_bar_critical": "#c8102e",
+    "session_label": "#459d99",
+    "session_border": "#2a2d2d",
+    "completion_menu_bg": "#181a1a",
+    "completion_menu_current_bg": "#0e2423",
+    "selection_bg": "#0e2423",
+    "shell_dollar": "#459d99",
+    "voice_status_bg": "#141616"
+  },
+  "light_colors": {
+    "banner_border": "#17847f",
+    "banner_title": "#0c0d0d",
+    "banner_accent": "#17847f",
+    "banner_dim": "#3a3d3c",
+    "banner_text": "#0c0d0d",
+    "ui_accent": "#17847f",
+    "ui_label": "#3a3d3c",
+    "ui_ok": "#3f6b27",
+    "ui_error": "#c8102e",
+    "ui_warn": "#8a5d00",
+    "prompt": "#0c0d0d",
+    "input_rule": "#17847f",
+    "response_border": "#17847f",
+    "status_bar_bg": "#dcdcd5",
+    "status_bar_text": "#0c0d0d",
+    "status_bar_strong": "#17847f",
+    "status_bar_dim": "#3a3d3c",
+    "status_bar_good": "#3f6b27",
+    "status_bar_warn": "#8a5d00",
+    "status_bar_bad": "#d2691e",
+    "status_bar_critical": "#c8102e",
+    "session_label": "#17847f",
+    "session_border": "#9a9d96",
+    "completion_menu_bg": "#e4e4dd",
+    "completion_menu_current_bg": "#c9d2bd",
+    "selection_bg": "#c9d2bd",
+    "shell_dollar": "#17847f",
+    "voice_status_bg": "#dcdcd5"
+  },
+  "spinner": {
+    "waiting_faces": [
+      "[■]",
+      "[□]",
+      "[▣]"
+    ],
+    "thinking_faces": [
+      "[●]",
+      "[○]",
+      "[◉]"
+    ],
+    "thinking_verbs": [
+      "containing",
+      "redacting",
+      "cross-referencing",
+      "reviewing the file",
+      "consulting O5",
+      "sealing the cell"
+    ],
+    "wings": [
+      [
+        "⟪▲",
+        "▲⟫"
+      ],
+      [
+        "⟪■",
+        "■⟫"
+      ]
+    ]
+  },
+  "branding": {
+    "agent_name": "Hermes Agent",
+    "welcome": "RECOVERY & CONTAINMENT secure terminal. FIND · TAKE · HOLD. Type your message or /help.",
+    "goodbye": "Session sealed. Secure. Contain. Protect.",
+    "response_label": " ▣ RECOVERY & CONTAINMENT ",
+    "prompt_symbol": "▶",
+    "help_header": "[ AUTHORIZED COMMANDS ]"
+  },
+  "tool_prefix": "▌"
+}

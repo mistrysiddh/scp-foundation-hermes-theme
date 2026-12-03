@@ -1,0 +1,43 @@
+{
+  "name": "scp-tech",
+  "label": "SCP · Abnormal Tech",
+  "description": "SCP Foundation · Abnormal Tech",
+  "palette": {
+    "background": "#091214",
+    "midground": "#d6d6cf",
+    "foreground": {
+      "hex": "#ffffff",
+      "alpha": 0
+    },
+    "warmGlow": "rgba(77, 193, 222, 0.22)",
+    "noiseOpacity": 0.35
+  },
+  "typography": {
+    "fontMono": "'JetBrains Mono', ui-monospace, Consolas, monospace",
+    "fontSans": "'Geist', system-ui, 'Segoe UI', sans-serif",
+    "fontUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=JetBrains+Mono:wght@400;700;800&display=swap"
+  },
+  "layout": {
+    "radius": "0",
+    "density": "comfortable"
+  },
+  "colorOverrides": {
+    "card": "#141616",
+    "cardForeground": "#d6d6cf",
+    "popover": "#181a1a",
+    "popoverForeground": "#d6d6cf",
+    "primary": "#4dc1de",
+    "primaryForeground": "#0c0c0c",
+    "secondary": "#1f2222",
+    "secondaryForeground": "#d6d6cf",
+    "muted": "#1f2222",
+    "mutedForeground": "#9a9d96",
+    "accent": "#102d34",
+    "accentForeground": "#d6d6cf",
+    "destructive": "#c8102e",
+    "destructiveForeground": "#ffffff",
+    "border": "#2a2d2d",
+    "input": "#454a4a",
+    "ring": "#4dc1de"
+  }
+}
